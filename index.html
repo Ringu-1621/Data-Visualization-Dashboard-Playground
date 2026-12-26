@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Visualization Dashboard Playground</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>DataVista</h2>
+        <p class="brand-text">Analytics Playground</p>
+
+        <nav>
+            <a href="#" class="active">Overview</a>
+            <a href="#charts">Charts</a>
+            <a href="#upload">Upload CSV</a>
+            <a href="#data">Data Table</a>
+            <a href="#settings">Settings</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Data Visualization</p>
+            <small>Dashboard Playground</small>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Analyze your data with interactive visualizations.</p>
+            </div>
+
+            <button id="themeBtn">🌙 Dark Mode</button>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="upload">
+            <div>
+                <h2>Upload Your Dataset</h2>
+                <p>Upload a CSV file to generate interactive charts.</p>
+            </div>
+
+            <div class="upload-controls">
+                <input type="file" id="csvFile" accept=".csv">
+                <button id="uploadBtn">Upload CSV</button>
+            </div>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Records</p>
+                <h2 id="totalRecords">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Value</p>
+                <h2 id="averageValue">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Maximum Value</p>
+                <h2 id="maximumValue">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Minimum Value</p>
+                <h2 id="minimumValue">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+        <section id="charts">
+
+            <div class="section-heading">
+                <h2>Data Visualizations</h2>
+                <p>Explore your data through different chart types.</p>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <h3>Bar Chart</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Pie Chart</h3>
+                    <canvas id="pieChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Line Chart</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Doughnut Chart</h3>
+                    <canvas id="doughnutChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Area Chart</h3>
+                    <canvas id="areaChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Scatter Chart</h3>
+                    <canvas id="scatterChart"></canvas>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Dynamic Actions -->
+        <section class="action-section">
+            <h2>Dynamic Actions</h2>
+
+            <div class="action-controls">
+                <input type="text" id="labelInput" placeholder="Enter Label">
+                <input type="number" id="valueInput" placeholder="Enter Value">
+
+                <button id="addBtn">Add Data</button>
+                <button id="updateBtn">Update Data</button>
+                <button id="deleteBtn">Delete Data</button>
+                <button id="resetBtn">Reset</button>
+            </div>
+        </section>
+
+        <!-- Data Table -->
+        <section class="table-section" id="data">
+            <div class="table-heading">
+                <h2>Dataset Records</h2>
+                <input type="search" id="searchInput"
+                       placeholder="Search records...">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Label</th>
+                            <th>Value</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dataTable">
+                        <tr>
+                            <td colspan="3">No data available</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Export -->
+        <section class="export-section">
+            <h2>Export Your Data</h2>
+
+            <button id="exportCsvBtn">Export CSV</button>
+            <button id="exportPngBtn">Export Chart PNG</button>
+            <button id="exportPdfBtn">Export PDF</button>
+        </section>
+
+        <footer id="about">
+            <p>Data Visualization Dashboard Playground | Built with Chart.js</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
