@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/data";
+const API_URL = "/api/data";
 
 const defaultLabels = ["January", "February", "March", "April", "May"];
 const defaultValues = [120, 190, 150, 220, 280];
